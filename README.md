@@ -36,6 +36,10 @@ not a ready-to-flash OS or a complete Debian root filesystem.
 Build-only [Android/Linux device switch apps](docs/DEVICE-SWITCH.md) are available
 from source; the owner requested no phone testing yet.
 
+To install the prepared system on another Z60 Ultra (256 GB / 1 TB),
+see [install on another phone](docs/INSTALL.md): a PC installer plus a TWRP
+zip, first-boot account setup and the exact partition rules.
+
 See [build and deployment boundaries](docs/BUILDING.md) for external camera
 modules, boot-image assembly and the existing-phone Android/Linux swap tools.
 Building never flashes a device. A complete phone deployment still needs its

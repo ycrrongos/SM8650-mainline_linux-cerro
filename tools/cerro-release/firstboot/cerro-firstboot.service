@@ -1,0 +1,17 @@
+[Unit]
+Description=Cerro first boot user and host configuration
+Documentation=https://github.com/ycrrongos/SM8650-mainline_linux-cerro
+ConditionPathExists=!/etc/cerro/firstboot.done
+After=local-fs.target systemd-sysusers.service systemd-tmpfiles-setup.service
+Before=display-manager.service sshd.service bluetooth.service NetworkManager.service
+Wants=network-pre.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/cerro-firstboot
+RemainAfterExit=yes
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=multi-user.target
