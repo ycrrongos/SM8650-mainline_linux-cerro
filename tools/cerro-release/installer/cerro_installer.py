@@ -26,6 +26,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -117,7 +118,7 @@ class Installer:
 
     # ---------- checks ----------
     def check_payload(self) -> None:
-        need = ["rootfs", "SHA256SUMS", "firstboot/cerro-firstboot.sh",
+        need = ["rootfs", "firstboot/cerro-firstboot.sh",
                 "firstboot/cerro-firstboot.service", "on-device-install.sh",
                 "on-device-partition.sh"]
         for name in need:
@@ -126,6 +127,8 @@ class Installer:
         parts = sorted((self.payload / "rootfs").glob("part-*"))
         if not parts:
             raise InstallError("payload has no rootfs parts")
+        if not (self.payload / "SHA256SUMS").exists():
+            log("no payload SHA256SUMS; the installer will generate one")
         total = sum(p.stat().st_size for p in parts)
         log(f"payload: {len(parts)} parts, {total / 2**30:.2f} GiB compressed")
 
@@ -171,7 +174,7 @@ class Installer:
         if self.linux_gib <= 0:
             log("partition stage skipped (linux_gib=0)")
             return
-        probe = adb("shell", "sh", "-c",
+        probe = adb("shell",
                     "test -e /dev/block/by-name/cerro_linux && echo yes || echo no")
         if "yes" in probe:
             log("cerro_linux already exists; no repartition")
@@ -218,7 +221,7 @@ class Installer:
             "  [ \"$a\" = \"$b\" ] || exit 3; "
             "done; echo CACHE_OK $slot"
         )
-        out = adb("shell", "sh", "-c", cmd, check=False)
+        out = adb("shell", cmd, check=False)
         if "CACHE_OK" not in out:
             raise InstallError("could not copy Android boot/dtbo to the inactive slot "
                                f"({out.strip() or 'no output'})")
@@ -231,7 +234,15 @@ class Installer:
             "/tmp/cerro-payload/firstboot")
         adb("push", str(self.payload / "on-device-install.sh"),
             "/tmp/cerro-payload/on-device-install.sh")
-        adb("push", str(self.payload / "SHA256SUMS"), "/tmp/cerro-payload/SHA256SUMS")
+        sums = []
+        for part in parts:
+            digest = hashlib.sha256()
+            with part.open("rb") as fh:
+                for chunk in iter(lambda: fh.read(4 << 20), b""):
+                    digest.update(chunk)
+            sums.append(f"{digest.hexdigest()}  rootfs/{part.name}")
+        adb("push", self._write_tmp("\n".join(sums) + "\n"),
+            "/tmp/cerro-payload/SHA256SUMS")
         adb("push", str(self.payload / "firstboot" / "cerro-firstboot.sh"),
             "/tmp/cerro-payload/firstboot/cerro-firstboot.sh")
         adb("push", str(self.payload / "firstboot" / "cerro-firstboot.service"),

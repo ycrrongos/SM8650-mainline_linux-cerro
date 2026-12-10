@@ -465,7 +465,7 @@
     "tools/cerro-qmi-ssreq-log-server.py": "ae086167215ebe976377f86c231c7ea7cc557f9cc5f9e2d18c2235358bb06cdc",
     "tools/cerro-release/firstboot/cerro-firstboot.service": "d80d777c79e136d9c93d6f919a26d2357b76f3d4a76e5a460052e0353e498b9f",
     "tools/cerro-release/firstboot/cerro-firstboot.sh": "b725c336b84852e2707c7be3a80285fa940c302d20a854c3fc4fb702b6f66660",
-    "tools/cerro-release/installer/cerro_installer.py": "9a6568a96384e998eed60fb0792908faf06fb3e42904db610ca269f2f03d226e",
+    "tools/cerro-release/installer/cerro_installer.py": "f09646bf9fc3d4f8389c455e2d914abb54f1561ccac481098c98c533a169c9e7",
     "tools/cerro-release/installer/on-device-install.sh": "e9bd6d0783534540bc376b69201c76749aeef1c046630145a65d1c83a6a3cbba",
     "tools/cerro-release/installer/on-device-partition.sh": "b3c4008d8d96f8c47bf0636b693c97632807ae525e873704f68c921ad29a3d6d",
     "tools/cerro-remoteproc-prepare.service": "2f01aa9444fd90b1107b46c5491b1b0cf1d91fe7e91da9ad094d1b54014fe749",
